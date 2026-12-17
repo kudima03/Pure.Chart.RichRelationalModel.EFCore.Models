@@ -6,6 +6,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.1.0-preview.10.0.0] — 2026-12-17
+
+### Added
+- `ChartSeriesEFCoreModel.Color` property (hex `#RRGGBB` string), matching `IChartSeriesRichRelationalModel` in `Pure.Chart.RichRelationalModel.Abstractions` 0.1.0-preview.6.0.0.
+
+### Changed
+- `ChartSeriesEFCoreModel` constructor now takes an additional `IString color` parameter after `lineType`.
+- Requires `Pure.Chart.RichRelationalModel.Abstractions` 0.1.0-preview.6.0.0.
+
 ## [0.1.0-preview.9.0.0] — 2026-11-11
 
 ### Added
