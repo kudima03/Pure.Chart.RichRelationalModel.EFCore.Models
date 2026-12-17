@@ -17,6 +17,7 @@ public sealed record ChartSeriesEfCoreModelTests
         IString xAxisSource = new String("Time");
         IString yAxisSource = new String("Value");
         IString lineType = new String("dashed");
+        IString color = new String("#FF5733");
 
         IChartSeriesRelationalModel model = new ChartSeriesEFCoreModel(
             id,
@@ -24,7 +25,8 @@ public sealed record ChartSeriesEfCoreModelTests
             legend,
             xAxisSource,
             yAxisSource,
-            lineType
+            lineType,
+            color
         );
 
         Assert.Equal(id.GuidValue, model.Id.GuidValue);
@@ -39,6 +41,7 @@ public sealed record ChartSeriesEfCoreModelTests
         IString xAxisSource = new String("Time");
         IString yAxisSource = new String("Value");
         IString lineType = new String("dashed");
+        IString color = new String("#FF5733");
 
         IChartSeriesRelationalModel model = new ChartSeriesEFCoreModel(
             id,
@@ -46,7 +49,8 @@ public sealed record ChartSeriesEfCoreModelTests
             legend,
             xAxisSource,
             yAxisSource,
-            lineType
+            lineType,
+            color
         );
 
         Assert.Equal(chartId.GuidValue, model.ChartId.GuidValue);
@@ -61,6 +65,7 @@ public sealed record ChartSeriesEfCoreModelTests
         IString xAxisSource = new String("Time");
         IString yAxisSource = new String("Value");
         IString lineType = new String("dashed");
+        IString color = new String("#FF5733");
 
         IChartSeriesRelationalModel model = new ChartSeriesEFCoreModel(
             id,
@@ -68,7 +73,8 @@ public sealed record ChartSeriesEfCoreModelTests
             legend,
             xAxisSource,
             yAxisSource,
-            lineType
+            lineType,
+            color
         );
 
         Assert.Equal(legend.TextValue, model.Legend.TextValue);
@@ -83,6 +89,7 @@ public sealed record ChartSeriesEfCoreModelTests
         IString xAxisSource = new String("Time");
         IString yAxisSource = new String("Value");
         IString lineType = new String("dashed");
+        IString color = new String("#FF5733");
 
         IChartSeriesRelationalModel model = new ChartSeriesEFCoreModel(
             id,
@@ -90,7 +97,8 @@ public sealed record ChartSeriesEfCoreModelTests
             legend,
             xAxisSource,
             yAxisSource,
-            lineType
+            lineType,
+            color
         );
 
         Assert.Equal(xAxisSource.TextValue, model.XAxisSource.TextValue);
@@ -105,6 +113,7 @@ public sealed record ChartSeriesEfCoreModelTests
         IString xAxisSource = new String("Time");
         IString yAxisSource = new String("Value");
         IString lineType = new String("dashed");
+        IString color = new String("#FF5733");
 
         IChartSeriesRelationalModel model = new ChartSeriesEFCoreModel(
             id,
@@ -112,7 +121,8 @@ public sealed record ChartSeriesEfCoreModelTests
             legend,
             xAxisSource,
             yAxisSource,
-            lineType
+            lineType,
+            color
         );
 
         Assert.Equal(yAxisSource.TextValue, model.YAxisSource.TextValue);
@@ -127,6 +137,7 @@ public sealed record ChartSeriesEfCoreModelTests
         IString xAxisSource = new String("Time");
         IString yAxisSource = new String("Value");
         IString lineType = new String("dashed");
+        IString color = new String("#FF5733");
 
         IChartSeriesRelationalModel model = new ChartSeriesEFCoreModel(
             id,
@@ -134,10 +145,35 @@ public sealed record ChartSeriesEfCoreModelTests
             legend,
             xAxisSource,
             yAxisSource,
-            lineType
+            lineType,
+            color
         );
 
         Assert.Equal(lineType.TextValue, model.LineType.TextValue);
+    }
+
+    [Fact]
+    public void ConstructorAssignsColor()
+    {
+        IGuid id = new Guid();
+        IGuid chartId = new Guid();
+        IString legend = new String("Series 1");
+        IString xAxisSource = new String("Time");
+        IString yAxisSource = new String("Value");
+        IString lineType = new String("dashed");
+        IString color = new String("#FF5733");
+
+        IChartSeriesRelationalModel model = new ChartSeriesEFCoreModel(
+            id,
+            chartId,
+            legend,
+            xAxisSource,
+            yAxisSource,
+            lineType,
+            color
+        );
+
+        Assert.Equal(color.TextValue, model.Color.TextValue);
     }
 
     [Fact]
@@ -149,6 +185,7 @@ public sealed record ChartSeriesEfCoreModelTests
         IString xAxisSource = new String("Time");
         IString yAxisSource = new String("Value");
         IString lineType = new String("dashed");
+        IString color = new String("#FF5733");
 
         IChartSeriesRelationalModel a = new ChartSeriesEFCoreModel(
             id,
@@ -156,7 +193,8 @@ public sealed record ChartSeriesEfCoreModelTests
             legend,
             xAxisSource,
             yAxisSource,
-            lineType
+            lineType,
+            color
         );
         IChartSeriesRelationalModel b = new ChartSeriesEFCoreModel(
             id,
@@ -164,7 +202,8 @@ public sealed record ChartSeriesEfCoreModelTests
             legend,
             xAxisSource,
             yAxisSource,
-            lineType
+            lineType,
+            color
         );
 
         Assert.Equal(a, b);
@@ -178,6 +217,7 @@ public sealed record ChartSeriesEfCoreModelTests
         IString xAxisSource = new String("Time");
         IString yAxisSource = new String("Value");
         IString lineType = new String("dashed");
+        IString color = new String("#FF5733");
 
         IChartSeriesRelationalModel a = new ChartSeriesEFCoreModel(
             new Guid(),
@@ -185,7 +225,8 @@ public sealed record ChartSeriesEfCoreModelTests
             legend,
             xAxisSource,
             yAxisSource,
-            lineType
+            lineType,
+            color
         );
         IChartSeriesRelationalModel b = new ChartSeriesEFCoreModel(
             new Guid(),
@@ -193,7 +234,8 @@ public sealed record ChartSeriesEfCoreModelTests
             legend,
             xAxisSource,
             yAxisSource,
-            lineType
+            lineType,
+            color
         );
 
         Assert.NotEqual(a, b);
