@@ -192,7 +192,8 @@ public sealed record ChartEFCoreModelTests
                 new String("S1"),
                 new String("Time"),
                 new String("Value"),
-                new String("solid")
+                new String("solid"),
+                new String("#FF5733")
             ),
         ];
 

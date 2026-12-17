@@ -12,7 +12,8 @@ public sealed record ChartSeriesEFCoreModel : IChartSeriesRichRelationalModel
         IString legend,
         IString xAxisSource,
         IString yAxisSource,
-        IString lineType
+        IString lineType,
+        IString color
     )
     {
         Id = id;
@@ -21,6 +22,7 @@ public sealed record ChartSeriesEFCoreModel : IChartSeriesRichRelationalModel
         XAxisSource = xAxisSource;
         YAxisSource = yAxisSource;
         LineType = lineType;
+        Color = color;
     }
 
     public IGuid Id { get; }
@@ -34,4 +36,6 @@ public sealed record ChartSeriesEFCoreModel : IChartSeriesRichRelationalModel
     public IString YAxisSource { get; }
 
     public IString LineType { get; }
+
+    public IString Color { get; }
 }
