@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [Unreleased]
+## [0.1.0-preview.11.0.0] — 2026-12-18
 
 ### Changed
 - **Breaking:** `Equals`, `GetHashCode` and `ToString` now throw `NotSupportedException` on every model, whatever primitives it holds. Previously, they called the same methods of the primitives, so the result depended on the primitives: with Pure.Primitives 4.0.0, comparing two different models, hashing and formatting already throw. Compare the `Id` values instead, e.g. `a.Id.GuidValue == b.Id.GuidValue`. This also affects:
