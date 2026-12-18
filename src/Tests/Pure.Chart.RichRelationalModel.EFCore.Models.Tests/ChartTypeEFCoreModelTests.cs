@@ -31,25 +31,50 @@ public sealed record ChartTypeEFCoreModelTests
     }
 
     [Fact]
-    public void EqualWhenSameProperties()
+    public void ThrowExceptionOnEquals()
     {
-        IGuid id = new Guid();
-        IString name = new String("Line");
+        ChartTypeEFCoreModel a = new ChartTypeEFCoreModel(
+            new ComparableGuid(),
+            new ComparableString()
+        );
+        ChartTypeEFCoreModel b = new ChartTypeEFCoreModel(
+            new ComparableGuid(),
+            new ComparableString()
+        );
 
-        IChartTypeRelationalModel a = new ChartTypeEFCoreModel(id, name);
-        IChartTypeRelationalModel b = new ChartTypeEFCoreModel(id, name);
-
-        Assert.Equal(a, b);
+        _ = Assert.Throws<NotSupportedException>(() => a.Equals(b));
     }
 
     [Fact]
-    public void NotEqualWhenDifferentId()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        IString name = new String("Line");
+        ChartTypeEFCoreModel model = new ChartTypeEFCoreModel(
+            new ComparableGuid(),
+            new ComparableString()
+        );
 
-        IChartTypeRelationalModel a = new ChartTypeEFCoreModel(new Guid(), name);
-        IChartTypeRelationalModel b = new ChartTypeEFCoreModel(new Guid(), name);
+        _ = Assert.Throws<NotSupportedException>(() => model.Equals(new object()));
+    }
 
-        Assert.NotEqual(a, b);
+    [Fact]
+    public void ThrowExceptionOnGetHashCode()
+    {
+        ChartTypeEFCoreModel model = new ChartTypeEFCoreModel(
+            new ComparableGuid(),
+            new ComparableString()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => model.GetHashCode());
+    }
+
+    [Fact]
+    public void ThrowExceptionOnToString()
+    {
+        ChartTypeEFCoreModel model = new ChartTypeEFCoreModel(
+            new ComparableGuid(),
+            new ComparableString()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(model.ToString);
     }
 }

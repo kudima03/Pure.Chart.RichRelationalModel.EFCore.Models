@@ -177,67 +177,75 @@ public sealed record ChartSeriesEfCoreModelTests
     }
 
     [Fact]
-    public void EqualWhenSameProperties()
+    public void ThrowExceptionOnEquals()
     {
-        IGuid id = new Guid();
-        IGuid chartId = new Guid();
-        IString legend = new String("Series 1");
-        IString xAxisSource = new String("Time");
-        IString yAxisSource = new String("Value");
-        IString lineType = new String("dashed");
-        IString color = new String("#FF5733");
-
-        IChartSeriesRelationalModel a = new ChartSeriesEFCoreModel(
-            id,
-            chartId,
-            legend,
-            xAxisSource,
-            yAxisSource,
-            lineType,
-            color
+        ChartSeriesEFCoreModel a = new ChartSeriesEFCoreModel(
+            new ComparableGuid(),
+            new ComparableGuid(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableString()
         );
-        IChartSeriesRelationalModel b = new ChartSeriesEFCoreModel(
-            id,
-            chartId,
-            legend,
-            xAxisSource,
-            yAxisSource,
-            lineType,
-            color
+        ChartSeriesEFCoreModel b = new ChartSeriesEFCoreModel(
+            new ComparableGuid(),
+            new ComparableGuid(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableString()
         );
 
-        Assert.Equal(a, b);
+        _ = Assert.Throws<NotSupportedException>(() => a.Equals(b));
     }
 
     [Fact]
-    public void NotEqualWhenDifferentId()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        IGuid chartId = new Guid();
-        IString legend = new String("Series 1");
-        IString xAxisSource = new String("Time");
-        IString yAxisSource = new String("Value");
-        IString lineType = new String("dashed");
-        IString color = new String("#FF5733");
-
-        IChartSeriesRelationalModel a = new ChartSeriesEFCoreModel(
-            new Guid(),
-            chartId,
-            legend,
-            xAxisSource,
-            yAxisSource,
-            lineType,
-            color
-        );
-        IChartSeriesRelationalModel b = new ChartSeriesEFCoreModel(
-            new Guid(),
-            chartId,
-            legend,
-            xAxisSource,
-            yAxisSource,
-            lineType,
-            color
+        ChartSeriesEFCoreModel model = new ChartSeriesEFCoreModel(
+            new ComparableGuid(),
+            new ComparableGuid(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableString()
         );
 
-        Assert.NotEqual(a, b);
+        _ = Assert.Throws<NotSupportedException>(() => model.Equals(new object()));
+    }
+
+    [Fact]
+    public void ThrowExceptionOnGetHashCode()
+    {
+        ChartSeriesEFCoreModel model = new ChartSeriesEFCoreModel(
+            new ComparableGuid(),
+            new ComparableGuid(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableString()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => model.GetHashCode());
+    }
+
+    [Fact]
+    public void ThrowExceptionOnToString()
+    {
+        ChartSeriesEFCoreModel model = new ChartSeriesEFCoreModel(
+            new ComparableGuid(),
+            new ComparableGuid(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableString()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(model.ToString);
     }
 }

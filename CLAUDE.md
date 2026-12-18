@@ -31,6 +31,8 @@ This is a **concrete-implementation NuGet library** — four `sealed record` typ
 
 **FK-only constructor:** `ChartEFCoreModel` has a second constructor that takes only foreign-key IDs — used when EF Core will populate navigation properties from a query.
 
+**No built-in comparison:** every model defines `Equals`, `GetHashCode` and `ToString` as `throw new NotSupportedException()`, like the types in `Pure.Primitives`. Compare models by `Id.GuidValue`. The tests for these methods use `ComparableGuid` and `ComparableString`, whose own methods do not throw, so that they fail if an override is removed.
+
 **Dependency chain:** `Pure.Primitives.Abstractions` → `Pure.Chart.Model.Abstractions` + `Pure.Chart.RelationalModel.Abstractions` → `Pure.Chart.RichRelationalModel.Abstractions` → this library → `Pure.Chart.RichRelationalModel.EFCore.Models.Configurations` → `Pure.Chart.RichRelationalModel.EFCore`
 
 **Multi-targeting:** net7.0, net8.0, net9.0, net10.0, net11.0. All models must remain AOT-compatible (`IsAotCompatible = true`).

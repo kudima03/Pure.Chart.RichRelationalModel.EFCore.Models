@@ -15,4 +15,19 @@ public sealed record AxisEFCoreModel : IAxisRichRelationalModel
     public IGuid Id { get; }
 
     public IString Legend { get; }
+
+    public bool Equals(AxisEFCoreModel? other)
+    {
+        throw new NotSupportedException();
+    }
+
+    public override int GetHashCode()
+    {
+        throw new NotSupportedException();
+    }
+
+    public override string ToString()
+    {
+        throw new NotSupportedException();
+    }
 }

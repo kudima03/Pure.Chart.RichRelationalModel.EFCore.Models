@@ -31,25 +31,50 @@ public sealed record AxisEFCoreModelTests
     }
 
     [Fact]
-    public void EqualWhenSameProperties()
+    public void ThrowExceptionOnEquals()
     {
-        IGuid id = new Guid();
-        IString legend = new String("legend");
+        AxisEFCoreModel a = new AxisEFCoreModel(
+            new ComparableGuid(),
+            new ComparableString()
+        );
+        AxisEFCoreModel b = new AxisEFCoreModel(
+            new ComparableGuid(),
+            new ComparableString()
+        );
 
-        IAxisRelationalModel a = new AxisEFCoreModel(id, legend);
-        IAxisRelationalModel b = new AxisEFCoreModel(id, legend);
-
-        Assert.Equal(a, b);
+        _ = Assert.Throws<NotSupportedException>(() => a.Equals(b));
     }
 
     [Fact]
-    public void NotEqualWhenDifferentId()
+    public void ThrowExceptionOnEqualsWithAnotherType()
     {
-        IString legend = new String("legend");
+        AxisEFCoreModel model = new AxisEFCoreModel(
+            new ComparableGuid(),
+            new ComparableString()
+        );
 
-        IAxisRelationalModel a = new AxisEFCoreModel(new Guid(), legend);
-        IAxisRelationalModel b = new AxisEFCoreModel(new Guid(), legend);
+        _ = Assert.Throws<NotSupportedException>(() => model.Equals(new object()));
+    }
 
-        Assert.NotEqual(a, b);
+    [Fact]
+    public void ThrowExceptionOnGetHashCode()
+    {
+        AxisEFCoreModel model = new AxisEFCoreModel(
+            new ComparableGuid(),
+            new ComparableString()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => model.GetHashCode());
+    }
+
+    [Fact]
+    public void ThrowExceptionOnToString()
+    {
+        AxisEFCoreModel model = new AxisEFCoreModel(
+            new ComparableGuid(),
+            new ComparableString()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(model.ToString);
     }
 }
