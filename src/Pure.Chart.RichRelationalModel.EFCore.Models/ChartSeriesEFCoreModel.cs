@@ -38,4 +38,19 @@ public sealed record ChartSeriesEFCoreModel : IChartSeriesRichRelationalModel
     public IString LineType { get; }
 
     public IString Color { get; }
+
+    public bool Equals(ChartSeriesEFCoreModel? other)
+    {
+        throw new NotSupportedException();
+    }
+
+    public override int GetHashCode()
+    {
+        throw new NotSupportedException();
+    }
+
+    public override string ToString()
+    {
+        throw new NotSupportedException();
+    }
 }

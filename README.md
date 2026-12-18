@@ -28,6 +28,7 @@ All types live in the `Pure.Chart.RichRelationalModel.EFCore.Models` namespace.
 
 - **Immutable** — all properties are get-only; values are set via constructor only.
 - **Dual surface** — typed navigation properties satisfy EF Core; interface properties satisfy calling code.
+- **No built-in comparison** — `Equals`, `GetHashCode` and `ToString` throw `NotSupportedException` on every model; see [Comparing models](#comparing-models).
 - **AOT-compatible** — `IsAotCompatible = true`; no reflection-based patterns.
 
 ## Dependencies
@@ -73,3 +74,23 @@ ChartEFCoreModel chartFk = new ChartEFCoreModel(
     id, title, description, typeId, xAxisId, yAxisId
 );
 ```
+
+## Comparing models
+
+`Equals`, `GetHashCode` and `ToString` throw `NotSupportedException` on every model, whatever primitives it holds. Compare the `Id` values instead:
+
+```csharp
+bool same = first.Id.GuidValue == second.Id.GuidValue;
+```
+
+Anything that calls these methods throws as well:
+
+| Throws | Use instead |
+|---|---|
+| `first == second`, `first != second` on two instances of a model type | `first.Id.GuidValue == second.Id.GuidValue` |
+| `model == null` on a non-null model | `model is null` |
+| `models.Contains(model)` on a `List<T>` | `models.Any(item => item.Id.GuidValue == model.Id.GuidValue)` |
+| `HashSet<T>` of models, `Distinct()` | `models.DistinctBy(item => item.Id.GuidValue)` |
+| A dictionary keyed by a model | A dictionary keyed by `model.Id.GuidValue` |
+
+For the same reason, do not pass a `HashSet<ChartSeriesEFCoreModel>` with the default comparer as `seriesNavigation`; use a list.

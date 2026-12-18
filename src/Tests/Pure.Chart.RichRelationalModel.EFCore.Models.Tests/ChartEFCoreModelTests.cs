@@ -1,6 +1,5 @@
 using Pure.Chart.Model.Abstractions;
 using Pure.Chart.RelationalModel.Abstractions;
-using Pure.Chart.RichRelationalModel.Abstractions;
 using Pure.Primitives.Abstractions.Guid;
 using Pure.Primitives.Abstractions.String;
 using Guid = Pure.Primitives.Guid.Guid;
@@ -126,7 +125,7 @@ public sealed record ChartEFCoreModelTests
             []
         );
 
-        Assert.Equal(typeNavigation, model.Type);
+        Assert.Same(typeNavigation, model.Type);
     }
 
     [Fact]
@@ -151,7 +150,7 @@ public sealed record ChartEFCoreModelTests
             []
         );
 
-        Assert.Equal(xAxisNavigation, model.XAxis);
+        Assert.Same(xAxisNavigation, model.XAxis);
     }
 
     [Fact]
@@ -176,7 +175,7 @@ public sealed record ChartEFCoreModelTests
             []
         );
 
-        Assert.Equal(yAxisNavigation, model.YAxis);
+        Assert.Same(yAxisNavigation, model.YAxis);
     }
 
     [Fact]
@@ -210,102 +209,7 @@ public sealed record ChartEFCoreModelTests
             series
         );
 
-        Assert.Equal(series, model.Series);
-    }
-
-    [Fact]
-    public void EqualWhenSameProperties()
-    {
-        IGuid id = new Guid();
-        IString title = new String("Title");
-        IString description = new String("Desc");
-        IGuid typeId = new Guid();
-        ChartTypeEFCoreModel typeNavigation = new ChartTypeEFCoreModel(
-            new Guid(),
-            new String("Line")
-        );
-
-        _ = new Guid();
-        IString legend = new String("Axis");
-        IGuid xAxisId = new Guid();
-        AxisEFCoreModel xAxis = new AxisEFCoreModel(new Guid(), legend);
-        IGuid yAxisId = new Guid();
-        AxisEFCoreModel yAxis = new AxisEFCoreModel(new Guid(), legend);
-        ICollection<ChartSeriesEFCoreModel> series = [];
-
-        IChartRichRelationalModel a = new ChartEFCoreModel(
-            id,
-            title,
-            description,
-            typeId,
-            typeNavigation,
-            xAxisId,
-            xAxis,
-            yAxisId,
-            yAxis,
-            series
-        );
-        IChartRichRelationalModel b = new ChartEFCoreModel(
-            id,
-            title,
-            description,
-            typeId,
-            typeNavigation,
-            xAxisId,
-            xAxis,
-            yAxisId,
-            yAxis,
-            series
-        );
-
-        Assert.Equal(a, b);
-    }
-
-    [Fact]
-    public void NotEqualWhenDifferentId()
-    {
-        IString title = new String("Title");
-        IString description = new String("Desc");
-        IGuid typeId = new Guid();
-        ChartTypeEFCoreModel typeNavigation = new ChartTypeEFCoreModel(
-            new Guid(),
-            new String("Line")
-        );
-
-        _ = new Guid();
-        IString legend = new String("Axis");
-        IGuid xAxisId = new Guid();
-        AxisEFCoreModel xAxis = new AxisEFCoreModel(new Guid(), legend);
-        IGuid yAxisId = new Guid();
-        AxisEFCoreModel yAxis = new AxisEFCoreModel(new Guid(), legend);
-        ICollection<ChartSeriesEFCoreModel> series = [];
-
-        IChartRichRelationalModel a = new ChartEFCoreModel(
-            new Guid(),
-            title,
-            description,
-            typeId,
-            typeNavigation,
-            xAxisId,
-            xAxis,
-            yAxisId,
-            yAxis,
-            series
-        );
-        IChartRichRelationalModel b = new ChartEFCoreModel(
-            new Guid(),
-            title,
-            description,
-            typeId,
-            typeNavigation,
-            xAxisId,
-            xAxis,
-            yAxisId,
-            yAxis,
-            series
-        );
-
-        Assert.NotEqual(a, b);
+        Assert.Same(series, model.Series);
     }
 
     [Fact]
@@ -346,5 +250,73 @@ public sealed record ChartEFCoreModelTests
         );
 
         Assert.Equal(yAxisId.GuidValue, model.YAxisId.GuidValue);
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        ChartEFCoreModel a = new ChartEFCoreModel(
+            new ComparableGuid(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableGuid(),
+            new ComparableGuid(),
+            new ComparableGuid()
+        );
+        ChartEFCoreModel b = new ChartEFCoreModel(
+            new ComparableGuid(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableGuid(),
+            new ComparableGuid(),
+            new ComparableGuid()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => a.Equals(b));
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        ChartEFCoreModel model = new ChartEFCoreModel(
+            new ComparableGuid(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableGuid(),
+            new ComparableGuid(),
+            new ComparableGuid()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => model.Equals(new object()));
+    }
+
+    [Fact]
+    public void ThrowExceptionOnGetHashCode()
+    {
+        ChartEFCoreModel model = new ChartEFCoreModel(
+            new ComparableGuid(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableGuid(),
+            new ComparableGuid(),
+            new ComparableGuid()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(() => model.GetHashCode());
+    }
+
+    [Fact]
+    public void ThrowExceptionOnToString()
+    {
+        ChartEFCoreModel model = new ChartEFCoreModel(
+            new ComparableGuid(),
+            new ComparableString(),
+            new ComparableString(),
+            new ComparableGuid(),
+            new ComparableGuid(),
+            new ComparableGuid()
+        );
+
+        _ = Assert.Throws<NotSupportedException>(model.ToString);
     }
 }

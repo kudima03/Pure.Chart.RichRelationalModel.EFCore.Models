@@ -81,4 +81,19 @@ public sealed record ChartEFCoreModel : IChartRichRelationalModel
     public IEnumerable<IChartSeries> Series => SeriesNavigation;
 
     public ICollection<ChartSeriesEFCoreModel> SeriesNavigation { get; }
+
+    public bool Equals(ChartEFCoreModel? other)
+    {
+        throw new NotSupportedException();
+    }
+
+    public override int GetHashCode()
+    {
+        throw new NotSupportedException();
+    }
+
+    public override string ToString()
+    {
+        throw new NotSupportedException();
+    }
 }
